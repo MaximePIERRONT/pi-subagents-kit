@@ -10,6 +10,7 @@ cp "$ROOT/extensions/subagent/index.ts" "$TARGET/extensions/subagent/index.ts"
 cp "$ROOT/extensions/subagent/agents.ts" "$TARGET/extensions/subagent/agents.ts"
 cp "$ROOT/extensions/project-boundary.ts" "$TARGET/extensions/project-boundary.ts"
 cp "$ROOT/extensions/git-status.ts" "$TARGET/extensions/git-status.ts"
+cp "$ROOT/extensions/subagent-tracker.ts" "$TARGET/extensions/subagent-tracker.ts"
 cp "$ROOT/agents/"*.md "$TARGET/agents/"
 cp "$ROOT/prompts/"*.md "$TARGET/prompts/"
 

@@ -38,6 +38,7 @@ Puis dans pi :
 - `~/.pi/agent/extensions/subagent/agents.ts`
 - `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/extensions/git-status.ts`
+- `~/.pi/agent/extensions/subagent-tracker.ts`
 - `~/.pi/agent/agents/planner.md`
 - `~/.pi/agent/agents/builder.md`
 - `~/.pi/agent/agents/reviewer.md`
@@ -69,12 +70,28 @@ Puis dans pi, depuis le projet cible :
 - `.pi/extensions/subagent/agents.ts`
 - `.pi/extensions/project-boundary.ts`
 - `.pi/extensions/git-status.ts`
+- `.pi/extensions/subagent-tracker.ts`
 - `.pi/agents/planner.md`
 - `.pi/agents/builder.md`
 - `.pi/agents/reviewer.md`
 - `.pi/prompts/plan-only.md`
 - `.pi/prompts/plan-build.md`
 - `.pi/prompts/implement-review.md`
+
+## Suivi live des sous-agents
+
+L'extension `subagent-tracker.ts` affiche les sous-agents comme sous-tâches pendant l'exécution des workflows.
+
+Exemple typique :
+
+- `⏳ planner`
+- `✓ builder`
+- `⏳ reviewer`
+
+Cela est particulièrement utile avec :
+
+- `/plan-build`
+- `/implement-review`
 
 ## Barre de statut git
 

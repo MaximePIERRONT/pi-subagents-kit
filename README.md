@@ -13,6 +13,7 @@ Le dépôt inclut aussi l'extension `subagent` et des prompts prêts à l'emploi
 - `extensions/subagent/` : extension pi qui permet d'exécuter des sous-agents
 - `extensions/project-boundary.ts` : garde-fou pour limiter pi au projet courant
 - `extensions/git-status.ts` : affiche la branche git et l'état du repo dans la barre de statut
+- `extensions/subagent-tracker.ts` : affiche les sous-agents en cours comme sous-tâches live
 - `agents/` : définitions des sous-agents
 - `prompts/` : workflows utilisables dans pi
 - `scripts/` : scripts d'installation pour une autre machine
@@ -37,6 +38,7 @@ Cela installe les fichiers dans :
 - `~/.pi/agent/extensions/subagent/`
 - `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/extensions/git-status.ts`
+- `~/.pi/agent/extensions/subagent-tracker.ts`
 - `~/.pi/agent/agents/`
 - `~/.pi/agent/prompts/`
 
@@ -59,6 +61,7 @@ Cela installe les fichiers dans :
 - `.pi/extensions/subagent/`
 - `.pi/extensions/project-boundary.ts`
 - `.pi/extensions/git-status.ts`
+- `.pi/extensions/subagent-tracker.ts`
 - `.pi/agents/`
 - `.pi/prompts/`
 
@@ -110,6 +113,24 @@ L'extension `git-status.ts` affiche dans l'interface :
 - le ahead/behind si disponible
 
 Exemple visuel : ` main · ●2 · ✚3 · …1`
+
+## Suivi live des sous-agents
+
+L'extension `subagent-tracker.ts` affiche un widget pendant l'exécution du tool `subagent`.
+
+Tu vois alors les sous-tâches en direct, par exemple :
+
+- `planner`
+- `builder`
+- `reviewer`
+
+avec leur état :
+
+- `⏳` en cours
+- `✓` terminé
+- `✗` en erreur
+
+Le widget apparaît automatiquement pendant `/plan-build` et `/implement-review`.
 
 ## Garde-fou projet
 
