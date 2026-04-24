@@ -34,3 +34,15 @@ Axes de review :
 - modèle : `openai-codex/gpt-5.5`
 - outils : `read`, `grep`, `find`, `ls`, `bash`
 - garantie principale : review uniquement, aucune modification
+
+## Workflow de validation humaine
+
+Le prompt `implement-review-feedback-commit.md` orchestre un flux où :
+
+1. `planner` planifie
+2. `builder` implémente
+3. `reviewer` relit
+4. l'utilisateur donne son avis sur la review
+5. `builder` finalise en tenant compte de la review retenue et de l'avis utilisateur
+6. l'utilisateur valide les changements git
+7. pi commit uniquement après validation explicite

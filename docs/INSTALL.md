@@ -45,6 +45,7 @@ Puis dans pi :
 - `~/.pi/agent/prompts/plan-only.md`
 - `~/.pi/agent/prompts/plan-build.md`
 - `~/.pi/agent/prompts/implement-review.md`
+- `~/.pi/agent/prompts/implement-review-feedback-commit.md`
 
 ## Option 2 — installation locale à un projet
 
@@ -77,6 +78,7 @@ Puis dans pi, depuis le projet cible :
 - `.pi/prompts/plan-only.md`
 - `.pi/prompts/plan-build.md`
 - `.pi/prompts/implement-review.md`
+- `.pi/prompts/implement-review-feedback-commit.md`
 
 ## Suivi live des sous-agents
 
@@ -135,6 +137,12 @@ Comportement :
 
 ```text
 /implement-review ajouter du rate limiting sur l'API
+```
+
+### Plan, review, avis utilisateur, finalisation puis commit validé
+
+```text
+/implement-review-feedback-commit ajouter du rate limiting sur l'API
 ```
 
 ## Personnalisation

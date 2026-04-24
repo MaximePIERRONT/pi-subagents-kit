@@ -76,6 +76,7 @@ Puis dans pi, dans ce projet :
 - `/plan-only <demande>`
 - `/plan-build <demande>`
 - `/implement-review <demande>`
+- `/implement-review-feedback-commit <demande>`
 
 ## Exemples
 
@@ -89,6 +90,10 @@ Puis dans pi, dans ce projet :
 
 ```text
 /implement-review ajouter un use case pour exporter un rapport PDF
+```
+
+```text
+/implement-review-feedback-commit ajouter un use case pour exporter un rapport PDF
 ```
 
 ## Importer sur une autre machine
