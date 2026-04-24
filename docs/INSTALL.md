@@ -37,6 +37,7 @@ Puis dans pi :
 - `~/.pi/agent/extensions/subagent/index.ts`
 - `~/.pi/agent/extensions/subagent/agents.ts`
 - `~/.pi/agent/extensions/project-boundary.ts`
+- `~/.pi/agent/extensions/git-status.ts`
 - `~/.pi/agent/agents/planner.md`
 - `~/.pi/agent/agents/builder.md`
 - `~/.pi/agent/agents/reviewer.md`
@@ -67,12 +68,26 @@ Puis dans pi, depuis le projet cible :
 - `.pi/extensions/subagent/index.ts`
 - `.pi/extensions/subagent/agents.ts`
 - `.pi/extensions/project-boundary.ts`
+- `.pi/extensions/git-status.ts`
 - `.pi/agents/planner.md`
 - `.pi/agents/builder.md`
 - `.pi/agents/reviewer.md`
 - `.pi/prompts/plan-only.md`
 - `.pi/prompts/plan-build.md`
 - `.pi/prompts/implement-review.md`
+
+## Barre de statut git
+
+L'extension `git-status.ts` affiche dans le footer :
+
+- branche courante
+- fichiers staged
+- fichiers modifiés
+- fichiers non trackés
+- conflits
+- ahead/behind si connu
+
+Exemple : ` feature/auth · ●1 · ✚2 · …3`
 
 ## Garde-fou projet
 

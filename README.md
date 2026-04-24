@@ -12,6 +12,7 @@ Le dépôt inclut aussi l'extension `subagent` et des prompts prêts à l'emploi
 
 - `extensions/subagent/` : extension pi qui permet d'exécuter des sous-agents
 - `extensions/project-boundary.ts` : garde-fou pour limiter pi au projet courant
+- `extensions/git-status.ts` : affiche la branche git et l'état du repo dans la barre de statut
 - `agents/` : définitions des sous-agents
 - `prompts/` : workflows utilisables dans pi
 - `scripts/` : scripts d'installation pour une autre machine
@@ -35,6 +36,7 @@ Cela installe les fichiers dans :
 
 - `~/.pi/agent/extensions/subagent/`
 - `~/.pi/agent/extensions/project-boundary.ts`
+- `~/.pi/agent/extensions/git-status.ts`
 - `~/.pi/agent/agents/`
 - `~/.pi/agent/prompts/`
 
@@ -56,6 +58,7 @@ Cela installe les fichiers dans :
 
 - `.pi/extensions/subagent/`
 - `.pi/extensions/project-boundary.ts`
+- `.pi/extensions/git-status.ts`
 - `.pi/agents/`
 - `.pi/prompts/`
 
@@ -94,6 +97,19 @@ Puis dans pi, dans ce projet :
 5. lancer `/reload`
 
 Voir `docs/INSTALL.md` pour le détail.
+
+## Barre de statut git
+
+L'extension `git-status.ts` affiche dans l'interface :
+
+- la branche courante
+- le nombre de fichiers staged
+- le nombre de fichiers modifiés non commités
+- le nombre de fichiers non trackés
+- les conflits éventuels
+- le ahead/behind si disponible
+
+Exemple visuel : ` main · ●2 · ✚3 · …1`
 
 ## Garde-fou projet
 
