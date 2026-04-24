@@ -36,6 +36,7 @@ Puis dans pi :
 
 - `~/.pi/agent/extensions/subagent/index.ts`
 - `~/.pi/agent/extensions/subagent/agents.ts`
+- `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/agents/planner.md`
 - `~/.pi/agent/agents/builder.md`
 - `~/.pi/agent/agents/reviewer.md`
@@ -65,12 +66,24 @@ Puis dans pi, depuis le projet cible :
 
 - `.pi/extensions/subagent/index.ts`
 - `.pi/extensions/subagent/agents.ts`
+- `.pi/extensions/project-boundary.ts`
 - `.pi/agents/planner.md`
 - `.pi/agents/builder.md`
 - `.pi/agents/reviewer.md`
 - `.pi/prompts/plan-only.md`
 - `.pi/prompts/plan-build.md`
 - `.pi/prompts/implement-review.md`
+
+## Garde-fou projet
+
+L'extension `project-boundary.ts` limite pi au projet courant.
+
+Comportement :
+
+- lecture/écriture/recherche autorisées dans `ctx.cwd` et ses sous-dossiers
+- si un outil tente d'accéder à un parent ou à un dossier voisin, pi demande confirmation
+- en mode non interactif, l'accès hors projet est bloqué
+- pour `bash`, une confirmation est demandée si la commande contient un chemin suspect (`..`, `../`, `~/`, `/...`)
 
 ## Utilisation
 

@@ -11,6 +11,7 @@ Le dépôt inclut aussi l'extension `subagent` et des prompts prêts à l'emploi
 ## Contenu
 
 - `extensions/subagent/` : extension pi qui permet d'exécuter des sous-agents
+- `extensions/project-boundary.ts` : garde-fou pour limiter pi au projet courant
 - `agents/` : définitions des sous-agents
 - `prompts/` : workflows utilisables dans pi
 - `scripts/` : scripts d'installation pour une autre machine
@@ -33,6 +34,7 @@ bash scripts/install-user.sh
 Cela installe les fichiers dans :
 
 - `~/.pi/agent/extensions/subagent/`
+- `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/agents/`
 - `~/.pi/agent/prompts/`
 
@@ -53,6 +55,7 @@ bash scripts/install-project.sh
 Cela installe les fichiers dans :
 
 - `.pi/extensions/subagent/`
+- `.pi/extensions/project-boundary.ts`
 - `.pi/agents/`
 - `.pi/prompts/`
 
@@ -91,3 +94,13 @@ Puis dans pi, dans ce projet :
 5. lancer `/reload`
 
 Voir `docs/INSTALL.md` pour le détail.
+
+## Garde-fou projet
+
+L'extension `project-boundary.ts` limite pi au dossier de démarrage (`ctx.cwd`) :
+
+- accès autorisé dans le projet et ses sous-dossiers
+- accès au-dessus ou à côté du projet : demande de confirmation
+- en mode non interactif : accès hors projet bloqué
+
+Pour `bash`, la détection est volontairement prudente : si la commande contient un chemin suspect comme `..`, `../`, `~/` ou un chemin absolu `/...`, pi demande confirmation.
