@@ -14,6 +14,7 @@ Le dépôt inclut aussi l'extension `subagent` et des prompts prêts à l'emploi
 - `extensions/project-boundary.ts` : garde-fou pour limiter pi au projet courant
 - `extensions/git-status.ts` : affiche la branche git et l'état du repo dans la barre de statut
 - `extensions/subagent-tracker.ts` : affiche les sous-agents en cours comme sous-tâches live
+- `extensions/strict-review-commit.ts` : orchestre le workflow strict avec feedback humain et commit validé
 - `agents/` : définitions des sous-agents
 - `prompts/` : workflows utilisables dans pi
 - `scripts/` : scripts d'installation pour une autre machine
@@ -39,6 +40,7 @@ Cela installe les fichiers dans :
 - `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/extensions/git-status.ts`
 - `~/.pi/agent/extensions/subagent-tracker.ts`
+- `~/.pi/agent/extensions/strict-review-commit.ts`
 - `~/.pi/agent/agents/`
 - `~/.pi/agent/prompts/`
 
@@ -62,6 +64,7 @@ Cela installe les fichiers dans :
 - `.pi/extensions/project-boundary.ts`
 - `.pi/extensions/git-status.ts`
 - `.pi/extensions/subagent-tracker.ts`
+- `.pi/extensions/strict-review-commit.ts`
 - `.pi/agents/`
 - `.pi/prompts/`
 
@@ -77,6 +80,8 @@ Puis dans pi, dans ce projet :
 - `/plan-build <demande>`
 - `/implement-review <demande>`
 - `/implement-review-feedback-commit <demande>`
+- `/implement-review-commit-strict <demande>`
+- `/strict-workflow-abort`
 
 ## Exemples
 
@@ -94,6 +99,10 @@ Puis dans pi, dans ce projet :
 
 ```text
 /implement-review-feedback-commit ajouter un use case pour exporter un rapport PDF
+```
+
+```text
+/implement-review-commit-strict ajouter un use case pour exporter un rapport PDF
 ```
 
 ## Importer sur une autre machine
@@ -136,6 +145,33 @@ avec leur état :
 - `✗` en erreur
 
 Le widget apparaît automatiquement pendant `/plan-build` et `/implement-review`.
+
+## Workflow strict review → feedback → validation git → commit
+
+L'extension `strict-review-commit.ts` ajoute une vraie orchestration contrôlée par l'extension.
+
+Commande principale :
+
+```text
+/implement-review-commit-strict <demande>
+```
+
+Étapes :
+
+1. `planner` planifie
+2. `builder` implémente
+3. `reviewer` relit
+4. tu donnes ton avis dans un éditeur UI
+5. `builder` fait une passe finale en tenant compte de ton avis
+6. l'extension affiche un résumé git
+7. tu valides ou refuses le commit
+8. l'extension fait elle-même `git add -A` puis `git commit`
+
+Garanties :
+
+- aucun `git add` / `git commit` lancé par l'agent pendant le workflow
+- aucun commit sans validation explicite
+- possibilité d'annuler avec `/strict-workflow-abort`
 
 ## Garde-fou projet
 

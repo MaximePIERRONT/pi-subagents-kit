@@ -39,6 +39,7 @@ Puis dans pi :
 - `~/.pi/agent/extensions/project-boundary.ts`
 - `~/.pi/agent/extensions/git-status.ts`
 - `~/.pi/agent/extensions/subagent-tracker.ts`
+- `~/.pi/agent/extensions/strict-review-commit.ts`
 - `~/.pi/agent/agents/planner.md`
 - `~/.pi/agent/agents/builder.md`
 - `~/.pi/agent/agents/reviewer.md`
@@ -72,6 +73,7 @@ Puis dans pi, depuis le projet cible :
 - `.pi/extensions/project-boundary.ts`
 - `.pi/extensions/git-status.ts`
 - `.pi/extensions/subagent-tracker.ts`
+- `.pi/extensions/strict-review-commit.ts`
 - `.pi/agents/planner.md`
 - `.pi/agents/builder.md`
 - `.pi/agents/reviewer.md`
@@ -144,6 +146,31 @@ Comportement :
 ```text
 /implement-review-feedback-commit ajouter du rate limiting sur l'API
 ```
+
+### Version stricte pilotée par extension
+
+```text
+/implement-review-commit-strict ajouter du rate limiting sur l'API
+```
+
+Commande d'annulation :
+
+```text
+/strict-workflow-abort
+```
+
+## Workflow strict
+
+L'extension `strict-review-commit.ts` impose les règles suivantes :
+
+- le premier cycle s'arrête après la review
+- l'utilisateur donne son avis dans l'UI
+- un builder final applique les remarques retenues
+- l'extension produit ensuite un résumé git
+- le commit est bloqué tant que l'utilisateur n'a pas validé
+- l'extension exécute elle-même `git add -A` puis `git commit`
+
+Cette approche est plus fiable que la simple version pilotée par prompt.
 
 ## Personnalisation
 

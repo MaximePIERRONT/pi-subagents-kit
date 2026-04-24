@@ -46,3 +46,18 @@ Le prompt `implement-review-feedback-commit.md` orchestre un flux où :
 5. `builder` finalise en tenant compte de la review retenue et de l'avis utilisateur
 6. l'utilisateur valide les changements git
 7. pi commit uniquement après validation explicite
+
+## Workflow strict via extension
+
+L'extension `strict-review-commit.ts` fournit une version plus robuste via la commande :
+
+```text
+/implement-review-commit-strict <demande>
+```
+
+Elle ajoute des garde-fous techniques :
+
+- blocage de `git add` et `git commit` côté agent pendant le workflow
+- collecte interactive de ton avis sur la review
+- validation git finale obligatoire
+- commit effectué par l'extension elle-même
