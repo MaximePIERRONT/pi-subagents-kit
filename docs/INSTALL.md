@@ -1,0 +1,131 @@
+# Installation et import sur une autre machine
+
+## Prérequis
+
+- Node.js
+- `@mariozechner/pi-coding-agent` installé
+- un provider configuré dans pi avec les modèles :
+  - `openai-codex/gpt-5.5`
+  - `openai-codex/gpt-5.1-codex-mini`
+
+Vérification :
+
+```bash
+pi --list-models
+```
+
+## Option 1 — installation globale utilisateur
+
+Cette option rend les sous-agents disponibles dans tous tes projets.
+
+### Étapes
+
+```bash
+git clone <URL_DU_REPO>
+cd pi-subagents-kit
+bash scripts/install-user.sh
+```
+
+Puis dans pi :
+
+```text
+/reload
+```
+
+### Fichiers installés
+
+- `~/.pi/agent/extensions/subagent/index.ts`
+- `~/.pi/agent/extensions/subagent/agents.ts`
+- `~/.pi/agent/agents/planner.md`
+- `~/.pi/agent/agents/builder.md`
+- `~/.pi/agent/agents/reviewer.md`
+- `~/.pi/agent/prompts/plan-only.md`
+- `~/.pi/agent/prompts/plan-build.md`
+- `~/.pi/agent/prompts/implement-review.md`
+
+## Option 2 — installation locale à un projet
+
+Cette option rend les sous-agents disponibles uniquement dans le dépôt courant.
+
+### Étapes
+
+```bash
+git clone <URL_DU_REPO>
+cd pi-subagents-kit
+bash scripts/install-project.sh
+```
+
+Puis dans pi, depuis le projet cible :
+
+```text
+/reload
+```
+
+### Fichiers installés
+
+- `.pi/extensions/subagent/index.ts`
+- `.pi/extensions/subagent/agents.ts`
+- `.pi/agents/planner.md`
+- `.pi/agents/builder.md`
+- `.pi/agents/reviewer.md`
+- `.pi/prompts/plan-only.md`
+- `.pi/prompts/plan-build.md`
+- `.pi/prompts/implement-review.md`
+
+## Utilisation
+
+### Obtenir uniquement un plan
+
+```text
+/plan-only ajouter du rate limiting sur l'API
+```
+
+### Plan puis implémentation
+
+```text
+/plan-build ajouter du rate limiting sur l'API
+```
+
+### Plan, implémentation puis review qualité
+
+```text
+/implement-review ajouter du rate limiting sur l'API
+```
+
+## Personnalisation
+
+Les agents sont de simples fichiers Markdown.
+Tu peux ajuster :
+
+- le modèle dans le frontmatter `model:`
+- les outils autorisés via `tools:`
+- le prompt système de chaque agent
+
+Exemple :
+
+```md
+---
+name: builder
+model: openai-codex/gpt-5.4-mini
+---
+```
+
+## Mise à jour sur une autre machine
+
+Après un `git pull`, relance simplement le script voulu :
+
+```bash
+bash scripts/install-user.sh
+```
+
+ou
+
+```bash
+bash scripts/install-project.sh
+```
+
+puis dans pi :
+
+```text
+/reload
+```

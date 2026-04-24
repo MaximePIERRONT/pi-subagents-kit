@@ -1,0 +1,93 @@
+# pi-subagents-kit
+
+Kit de sous-agents pour pi avec trois rôles :
+
+- `planner` : prépare un plan sans modifier le code
+- `builder` : implémente le plan
+- `reviewer` : relit selon clean code, architecture hexagonale, TDD, BDD et coverage
+
+Le dépôt inclut aussi l'extension `subagent` et des prompts prêts à l'emploi.
+
+## Contenu
+
+- `extensions/subagent/` : extension pi qui permet d'exécuter des sous-agents
+- `agents/` : définitions des sous-agents
+- `prompts/` : workflows utilisables dans pi
+- `scripts/` : scripts d'installation pour une autre machine
+- `docs/` : documentation détaillée
+
+## Modèles configurés
+
+- `planner` → `openai-codex/gpt-5.5`
+- `builder` → `openai-codex/gpt-5.1-codex-mini`
+- `reviewer` → `openai-codex/gpt-5.5`
+
+## Installation rapide
+
+### Installation globale utilisateur
+
+```bash
+bash scripts/install-user.sh
+```
+
+Cela installe les fichiers dans :
+
+- `~/.pi/agent/extensions/subagent/`
+- `~/.pi/agent/agents/`
+- `~/.pi/agent/prompts/`
+
+Puis dans pi :
+
+```text
+/reload
+```
+
+### Installation locale au projet
+
+Depuis un projet donné :
+
+```bash
+bash scripts/install-project.sh
+```
+
+Cela installe les fichiers dans :
+
+- `.pi/extensions/subagent/`
+- `.pi/agents/`
+- `.pi/prompts/`
+
+Puis dans pi, dans ce projet :
+
+```text
+/reload
+```
+
+## Commandes disponibles
+
+- `/plan-only <demande>`
+- `/plan-build <demande>`
+- `/implement-review <demande>`
+
+## Exemples
+
+```text
+/plan-only refactoriser le module auth
+```
+
+```text
+/plan-build ajouter une validation sur les endpoints API
+```
+
+```text
+/implement-review ajouter un use case pour exporter un rapport PDF
+```
+
+## Importer sur une autre machine
+
+1. cloner ce dépôt
+2. installer pi
+3. lancer `bash scripts/install-user.sh`
+4. ouvrir pi
+5. lancer `/reload`
+
+Voir `docs/INSTALL.md` pour le détail.
